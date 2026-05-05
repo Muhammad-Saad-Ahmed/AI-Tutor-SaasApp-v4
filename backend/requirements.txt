@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+google-genai
+python-dotenv
+slowapi
+sqlalchemy
+alembic
+psycopg2-binary
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
+groq

@@ -1,0 +1,9 @@
+ai-tutor-mobile/node_modules
+ai-tutor-mobile/.expo
+ai-tutor-mobile/dist
+node_modules
+.git
+.env
+__pycache__
+*.pyc
+alembic/versions/__pycache__
