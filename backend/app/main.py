@@ -1,4 +1,13 @@
 import logging
+import sys
+import os
+
+# Add the current directory to sys.path to allow absolute imports of local modules
+# This is required for Vercel deployment where the 'app' directory might not be in the path
+current_dir = os.path.dirname(os.path.abspath(__file__))
+if current_dir not in sys.path:
+    sys.path.append(current_dir)
+
 from fastapi import FastAPI, Request, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler

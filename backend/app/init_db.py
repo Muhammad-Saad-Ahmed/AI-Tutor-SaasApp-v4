@@ -1,5 +1,11 @@
 import sys
 import os
+
+# Add the current directory to sys.path to allow absolute imports of local modules
+current_dir = os.path.dirname(os.path.abspath(__file__))
+if current_dir not in sys.path:
+    sys.path.append(current_dir)
+
 from sqlalchemy import text
 from database import engine, Base
 import models # Import models to ensure they are registered with Base
