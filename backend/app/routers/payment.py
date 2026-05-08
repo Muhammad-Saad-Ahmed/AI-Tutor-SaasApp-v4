@@ -6,7 +6,10 @@ from googleapiclient.discovery import build
 from google.oauth2 import service_account
 
 import models
-import schemas
+try:
+    from .. import api_schemas as schemas
+except (ImportError, ValueError):
+    import api_schemas as schemas
 import auth
 from database import get_db
 from config import config

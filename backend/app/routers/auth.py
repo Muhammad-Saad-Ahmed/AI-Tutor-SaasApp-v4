@@ -4,7 +4,10 @@ from sqlalchemy.orm import Session
 from datetime import timedelta
 import models
 import auth
-import schemas
+try:
+    from .. import api_schemas as schemas
+except (ImportError, ValueError):
+    import api_schemas as schemas
 from database import get_db
 from config import config
 

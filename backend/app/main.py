@@ -2,11 +2,9 @@ import logging
 import sys
 import os
 
-# Add the current directory to sys.path to allow absolute imports of local modules
-# This is required for Vercel deployment where the 'app' directory might not be in the path
-current_dir = os.path.dirname(os.path.abspath(__file__))
-if current_dir not in sys.path:
-    sys.path.append(current_dir)
+# Version: 4.0 - Bulletproof Email Validation
+# Force absolute path for imports
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from fastapi import FastAPI, Request, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,9 +13,17 @@ from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 from sqlalchemy.orm import Session
 
-from database import get_db
-from config import config
-from routers import auth, admin, user, tutor, billing
+# Import using relative or absolute paths that Vercel understands
+try:
+    from .database import get_db
+    from .config import config
+    from .routers import auth, admin, user, tutor, billing
+    from . import api_schemas as schemas
+except ImportError:
+    from database import get_db
+    from config import config
+    from routers import auth, admin, user, tutor, billing
+    import api_schemas as schemas
 
 # Configure Logging
 logging.basicConfig(
@@ -61,7 +67,7 @@ async def health_db(db: Session = Depends(get_db)):
 
 @app.get("/")
 async def root():
-    return {"message": f"Welcome to {config.APP_NAME} API"}
+    return {"message": f"Welcome to {config.APP_NAME} API (v4)"}
 
 if __name__ == "__main__":
     import uvicorn
