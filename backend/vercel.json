@@ -1,8 +1,16 @@
 {
-  "rewrite": [{ "source": "/(.*)", "destination": "app/main.py" }],
-  "functions": {
-    "app/main.py": {
-      "runtime": "vercel-python@0.0.6"
+  "version": 2,
+  "builds": [
+    {
+      "src": "app/main.py",
+      "use": "@vercel/python",
+      "config": { "runtime": "python3.11" }
     }
-  }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "app/main.py"
+    }
+  ]
 }
