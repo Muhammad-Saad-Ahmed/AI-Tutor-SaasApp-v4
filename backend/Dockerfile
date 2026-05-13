@@ -17,5 +17,6 @@ COPY . .
 
 EXPOSE 8000
 
-# Runs DB init to ensure Neon tables are ready, then starts FastAPI
-CMD ["sh", "-c", "python init_db.py && uvicorn main:app --host 0.0.0.0 --port 8000"]
+# Start the application
+# Use app/init_db.py and app.main:app because of the folder structure
+CMD ["sh", "-c", "python app/init_db.py && uvicorn app.main:app --host 0.0.0.0 --port 10000"]
