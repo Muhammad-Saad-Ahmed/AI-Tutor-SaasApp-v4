@@ -3,6 +3,10 @@ import axios from 'axios';
 import { useStore } from '../store/useStore';
 
 const getBaseUrl = () => {
+  if (process.env.EXPO_PUBLIC_API_URL) {
+    return process.env.EXPO_PUBLIC_API_URL;
+  }
+  
   if (__DEV__) {
     // For Web, localhost is standard. For mobile, use your machine's IP.
     const localIp = 'localhost'; 
@@ -12,7 +16,7 @@ const getBaseUrl = () => {
     }
     return `http://${localIp}:8000`;
   }
-  return 'https://your-production-url.com'; 
+  return 'https://your-production-url.com'; // Fallback
 };
 
 const BASE_URL = getBaseUrl();
